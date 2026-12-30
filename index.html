@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>115學年度 第一學期期末考 G3｜AI互動學習網頁 導覽地圖</title>
+  <style>
+    /* =========================================
+       全域變數與明亮探索樂園配色
+       ========================================= */
+    :root {
+      --bg-grad: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 45%, #fdf2f8 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-soft: #e2e8f0;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 32px -8px rgba(15, 23, 42, 0.14);
+
+      /* 科目主題色 */
+      --red-main: #f43f5e;
+      --red-dark: #be123c;
+      --red-bg: #fff1f2;
+      --red-border: #fecdd3;
+
+      --green-main: #10b981;
+      --green-dark: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --orange-main: #f59e0b;
+      --orange-dark: #b45309;
+      --orange-bg: #fffbeb;
+      --orange-border: #fde68a;
+
+      --blue-main: #0ea5e9;
+      --blue-dark: #0369a1;
+      --blue-bg: #f0f9ff;
+      --blue-border: #bae6fd;
+
+      --indigo-main: #6366f1;
+      --indigo-dark: #4338ca;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #c7d2fe;
+
+      --purple-main: #a855f7;
+      --purple-dark: #7e22ce;
+      --purple-bg: #faf5ff;
+      --purple-border: #e9d5ff;
+
+      --fuchsia-main: #d946ef;
+      --fuchsia-dark: #a21caf;
+      --fuchsia-bg: #fdf4ff;
+      --fuchsia-border: #f5d0fe;
+
+      --radius-xl: 24px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang TC", "Hiragino Maru Gothic ProN", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 灑花慶祝 Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* =========================================
+       頂部 Header 與倒數計時器
+       ========================================= */
+    .hero {
+      padding: 1.75rem 0 1.25rem;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 3px solid #fde68a;
+      border-radius: 28px;
+      padding: 2rem 1.25rem 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(8px);
+    }
+
+    /* 背景可愛裝飾圓點 */
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .hero-card::before {
+      width: 110px;
+      height: 110px;
+      background: #fef3c7;
+      top: -36px;
+      left: -30px;
+    }
+    .hero-card::after {
+      width: 140px;
+      height: 140px;
+      background: #e0f2fe;
+      bottom: -48px;
+      right: -36px;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .reset-top-btn {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .reset-top-btn:hover {
+      color: var(--red-dark);
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      transform: scale(1.03);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.75rem;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.18);
+    }
+
+    .hero-title {
+      font-size: clamp(1.45rem, 3.8vw, 2.35rem);
+      font-weight: 900;
+      color: #1e293b;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+      font-weight: 800;
+      color: #0284c7;
+      margin-bottom: 1.4rem;
+    }
+
+    /* 倒數計時器 */
+    .countdown-panel {
+      max-width: 640px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 50%, #faf5ff 100%);
+      border: 2px solid #bae6fd;
+      border-radius: var(--radius-lg);
+      padding: 1rem 1rem 1.15rem;
+      box-shadow: inset 0 2px 8px rgba(14, 165, 233, 0.08);
+    }
+
+    .countdown-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #4338ca;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .cd-box {
+      background: #ffffff;
+      border: 1.5px solid #e0f2fe;
+      border-radius: 16px;
+      padding: 0.65rem 0.4rem;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .cd-num {
+      font-size: clamp(1.45rem, 4vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-days { color: #f43f5e; }
+    .cd-hours { color: #f59e0b; }
+    .cd-minutes { color: #10b981; }
+    .cd-seconds { color: #0ea5e9; }
+
+    .cd-unit {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 0.2rem;
+    }
+
+    .countdown-msg {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 0.75rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================
+       總進度條區塊
+       ========================================= */
+    .progress-card {
+      background: var(--card-bg);
+      border: 2.5px solid #a7f3d0;
+      border-radius: var(--radius-xl);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.35rem;
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .progress-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .progress-emoji {
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+
+    .progress-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #1e293b;
+    }
+
+    .progress-text {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #059669;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1.5px solid #a7f3d0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 22px;
+      background: #f1f5f9;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid #e2e8f0;
+      padding: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #f59e0b 0%, #fcd34d 25%, #10b981 55%, #0ea5e9 80%, #a855f7 100%);
+      background-size: 200% 100%;
+      animation: shimmer 4s linear infinite;
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .all-done-banner {
+      margin-top: 1rem;
+      background: linear-gradient(135deg, #fef3c7 0%, #dcfce7 50%, #e0f2fe 100%);
+      border: 2.5px solid #fbbf24;
+      border-radius: 18px;
+      padding: 1rem;
+      text-align: center;
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .all-done-banner h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #92400e;
+      margin: 0.2rem 0;
+    }
+
+    .all-done-banner p {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #047857;
+    }
+
+    /* =========================================
+       分類篩選標籤
+       ========================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.92);
+      color: #475569;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #38bdf8;
+      color: #0284c7;
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: #0ea5e9;
+      color: #ffffff;
+      border-color: #0ea5e9;
+      box-shadow: 0 6px 14px rgba(14, 165, 233, 0.3);
+      transform: scale(1.04);
+    }
+
+    /* =========================================
+       科目分區與卡片
+       ========================================= */
+    .sections-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .subject-section {
+      border-radius: 26px;
+      padding: 1.35rem 1.25rem;
+      border: 2.5px solid var(--sec-border);
+      background: var(--sec-bg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      background: #ffffff;
+      border: 2px solid var(--sec-border);
+      border-radius: 16px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--sec-dark);
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 0.15rem;
+    }
+
+    .section-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #ffffff;
+      border: 1.5px solid var(--sec-border);
+      color: #334155;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-counter strong {
+      color: var(--sec-dark);
+    }
+    .section-counter.done strong {
+      color: #059669;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    /* 虛線子區塊（更多學習 / Kahoot練習） */
+    .sub-section {
+      margin-top: 1.35rem;
+      border: 2.5px dashed var(--sub-border);
+      background: var(--sub-bg);
+      border-radius: 20px;
+      padding: 1.1rem;
+    }
+
+    .sub-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .sub-header h3 {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #1e293b;
+    }
+
+    /* 單元卡片 */
+    .unit-card {
+      background: #ffffff;
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .unit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .unit-card.completed {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16), var(--shadow-sm);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .subject-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .done-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: #10b981;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #1e293b;
+      line-height: 1.35;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .go-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--btn-bg);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .go-btn:hover {
+      filter: brightness(0.95);
+    }
+    .go-btn:active {
+      transform: scale(0.97);
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.18s ease;
+    }
+
+    .check-label:hover {
+      border-color: #6ee7b7;
+      color: #047857;
+    }
+
+    .unit-card.completed .check-label {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .check-input {
+      width: 18px;
+      height: 18px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       頁尾
+       ========================================= */
+    .footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #64748b;
+      margin-top: 2.5rem;
+      padding: 0 1rem;
+    }
+    .footer p + p {
+      margin-top: 0.3rem;
+      opacity: 0.85;
+    }
+
+    /* =========================================
+       自訂重置確認視窗（Modal）
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border: 2.5px solid #fecdd3;
+      border-radius: 26px;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-emoji {
+      font-size: 2.6rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #1e293b;
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-desc {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 1.35rem;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .modal-btn {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 0.72rem 1rem;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .modal-btn:active { transform: scale(0.97); }
+    .modal-btn.cancel {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .modal-btn.cancel:hover { background: #e2e8f0; }
+    .modal-btn.confirm {
+      background: #f43f5e;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(244, 63, 94, 0.3);
+    }
+    .modal-btn.confirm:hover { background: #e11d48; }
+
+    /* 手機版微調 */
+    @media (max-width: 600px) {
+      .hero-card {
+        padding-top: 3.3rem;
+      }
+      .countdown-grid {
+        gap: 0.4rem;
+      }
+      .subject-section {
+        padding: 1.1rem 0.95rem;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 灑花慶祝畫布 -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 頂部 Header 與考前倒數計時器 -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <button id="reset-btn" type="button" class="reset-top-btn" aria-label="重置學習進度">
+          <span>🔄</span>
+          <span>重置進度</span>
+        </button>
+
+        <div class="hero-inner">
+          <div class="pill-tag">
+            <span>🏝️</span>
+            <span>探索樂園・學習島嶼大冒險</span>
+          </div>
+          <h1 class="hero-title">115學年度 第一學期期末考 G3</h1>
+          <p class="hero-subtitle">✨ AI互動學習網頁 導覽地圖 ✨</p>
+
+          <!-- 考前倒數計時器（目標：2027-01-12T08:00:00+08:00） -->
+          <div class="countdown-panel">
+            <div class="countdown-label" id="countdown-label">
+              <span>⏰</span>
+              <span>距離 1/12 (二) 期末考還有：</span>
+            </div>
+            <div id="countdown-grid" class="countdown-grid">
+              <div class="cd-box">
+                <div id="cd-days" class="cd-num cd-days">00</div>
+                <div class="cd-unit">天</div>
+              </div>
+              <div class="cd-box">
+                <div id="cd-hours" class="cd-num cd-hours">00</div>
+                <div class="cd-unit">小時</div>
+              </div>
+              <div class="cd-box">
+                <div id="cd-minutes" class="cd-num cd-minutes">00</div>
+                <div class="cd-unit">分</div>
+              </div>
+              <div class="cd-box">
+                <div id="cd-seconds" class="cd-num cd-seconds">00</div>
+                <div class="cd-unit">秒</div>
+              </div>
+            </div>
+            <p id="countdown-msg" class="countdown-msg">
+              每天練習一點點，考試一定沒問題！加油加油！💪
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 整體學習進度條 -->
+    <section class="progress-card" aria-label="整體學習進度">
+      <div class="progress-header">
+        <div class="progress-title-group">
+          <span id="progress-emoji" class="progress-emoji">🚀</span>
+          <div>
+            <h2 class="progress-title">我的闖關進度</h2>
+            <p id="progress-text" class="progress-text">已完成 0 / 19 個單元（0%）</p>
+          </div>
+        </div>
+        <span id="progress-pill" class="progress-pill">準備出發！</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div id="all-done-banner" class="all-done-banner hidden">
+        <div style="font-size: 2rem;">🏆🎉👑</div>
+        <h3>太棒了！全部 19 個單元都完成囉！</h3>
+        <p>你是超級學習小達人，期末考一定表現超亮眼！</p>
+      </div>
+    </section>
+
+    <!-- 科目篩選標籤列 -->
+    <nav id="filter-bar" class="filter-bar" aria-label="科目篩選"></nav>
+
+    <!-- 各科目區塊與學習卡片 -->
+    <section id="sections-container" class="sections-wrap" aria-label="課程單元清單"></section>
+  </main>
+
+  <footer class="footer">
+    <p>小提示：點擊按鈕會另開新分頁，複習完關掉分頁就可以回到導覽地圖勾選「我學會了！」。</p>
+    <p>你的勾選紀錄會自動儲存在這台裝置的瀏覽器中，重新整理也不會不見喔！</p>
+  </footer>
+
+  <!-- 自訂「重置進度」確認視窗（不使用原生 window.confirm） -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box">
+      <div class="modal-emoji">🧹</div>
+      <h3 id="reset-modal-title" class="modal-title">確定要重置進度嗎？</h3>
+      <p class="modal-desc">重置後，所有已經勾選的「我學會了！」紀錄都會清空，要重新開始闖關喔！</p>
+      <div class="modal-actions">
+        <button id="cancel-reset-btn" type="button" class="modal-btn cancel">取消</button>
+        <button id="confirm-reset-btn" type="button" class="modal-btn confirm">確定重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 科目主題色定義
+    // ==========================================
+    const THEMES = {
+      '國語': {
+        secBg: 'rgba(255, 241, 242, 0.72)',
+        secBorder: '#fecdd3',
+        secDark: '#be123c',
+        cardBorder: '#fecdd3',
+        badgeBg: '#ffe4e6',
+        badgeText: '#be123c',
+        btnBg: '#f43f5e',
+        subBg: 'rgba(255, 228, 230, 0.55)',
+        subBorder: '#fda4af'
+      },
+      '南一自然': {
+        secBg: 'rgba(236, 253, 245, 0.78)',
+        secBorder: '#a7f3d0',
+        secDark: '#047857',
+        cardBorder: '#a7f3d0',
+        badgeBg: '#d1fae5',
+        badgeText: '#047857',
+        btnBg: '#10b981',
+        subBg: 'rgba(209, 250, 229, 0.55)',
+        subBorder: '#6ee7b7'
+      },
+      '翰林社會': {
+        secBg: 'rgba(255, 251, 235, 0.82)',
+        secBorder: '#fde68a',
+        secDark: '#b45309',
+        cardBorder: '#fde68a',
+        badgeBg: '#fef3c7',
+        badgeText: '#b45309',
+        btnBg: '#f59e0b',
+        subBg: 'rgba(254, 243, 199, 0.55)',
+        subBorder: '#fcd34d'
+      },
+      'Journeys': {
+        secBg: 'rgba(240, 249, 255, 0.8)',
+        secBorder: '#bae6fd',
+        secDark: '#0369a1',
+        cardBorder: '#bae6fd',
+        badgeBg: '#e0f2fe',
+        badgeText: '#0369a1',
+        btnBg: '#0ea5e9',
+        subBg: 'rgba(238, 242, 255, 0.85)',
+        subBorder: '#a5b4fc'
+      },
+      'Science': {
+        secBg: 'rgba(250, 245, 255, 0.8)',
+        secBorder: '#e9d5ff',
+        secDark: '#7e22ce',
+        cardBorder: '#e9d5ff',
+        badgeBg: '#f3e8ff',
+        badgeText: '#7e22ce',
+        btnBg: '#a855f7',
+        subBg: 'rgba(253, 244, 255, 0.88)',
+        subBorder: '#e879f9'
+      }
+    };
+
+    // ==========================================
+    // 2. 完整課程與練習連結資料（共 19 個項目）
+    // ==========================================
+    const SUBJECT_SECTIONS = [
+      {
+        subject: '國語',
+        icon: '📚',
+        description: '成語大冒險與生字學習',
+        mainItems: [
+          {
+            id: 'g3-chi-idiom',
+            subject: '國語',
+            title: 'L7-L12 成語大冒險',
+            subtitle: '成語互動練習',
+            url: 'https://jslearnplay.github.io/G3S1_L7-L12_idiom/',
+            emoji: '🎯',
+            cta: '開始學習'
+          },
+          {
+            id: 'g3-chi-ashley',
+            subject: '國語',
+            title: '全年級全版本',
+            subtitle: '來源：國語生字學習站by Ashley',
+            url: 'https://leyleyaiink.github.io/kids-chinese/?v=k',
+            emoji: '📖',
+            cta: '開始學習'
+          }
+        ]
+      },
+      {
+        subject: '南一自然',
+        icon: '🧲',
+        description: '認識動物與磁鐵的奧秘',
+        mainItems: [
+          {
+            id: 'g3-nani-sci-3',
+            subject: '南一自然',
+            title: '單元 3：認識動物',
+            subtitle: '南一自然・探索動物世界',
+            url: 'https://jslearnplay.github.io/G3S1_Sci_Unit3_Animal/',
+            emoji: '🍃',
+            cta: '開始學習'
+          },
+          {
+            id: 'g3-nani-sci-4',
+            subject: '南一自然',
+            title: '單元 4：磁鐵',
+            subtitle: '南一自然・神奇的磁力',
+            url: 'https://jslearnplay.github.io/G3S1_Sci_Unit4_Magnet/',
+            emoji: '🧲',
+            cta: '開始學習'
+          }
+        ]
+      },
+      {
+        subject: '翰林社會',
+        icon: '🏫',
+        description: '校園生活、家庭與健康成長',
+        mainItems: [
+          {
+            id: 'g3-hanlin-soc-3',
+            subject: '翰林社會',
+            title: '單元 3：我的校園和家庭生活',
+            subtitle: '翰林社會・生活小達人',
+            url: 'https://jslearnplay.github.io/G3S1_Soc_Unit3_CampusFamily/',
+            emoji: '🏫',
+            cta: '開始學習'
+          },
+          {
+            id: 'g3-hanlin-soc-4',
+            subject: '翰林社會',
+            title: '單元 4：健康成長的快樂童年',
+            subtitle: '翰林社會・快樂又健康',
+            url: 'https://jslearnplay.github.io/G3S1_Soc_Unit4_Healthy/',
+            emoji: '❤️',
+            cta: '開始學習'
+          }
+        ]
+      },
+      {
+        subject: 'Journeys',
+        icon: '✈️',
+        description: '依課次排列：L8 → L9 → L13 → L14',
+        mainItems: [
+          {
+            id: 'g3-journeys-8',
+            subject: 'Journeys',
+            title: 'L8: Harvest Birds',
+            subtitle: '主學習網頁・Lesson 8',
+            url: 'https://jslearnplay.github.io/Journeys_G3_L8_Bird/',
+            emoji: '🐦',
+            cta: '開始學習'
+          },
+          {
+            id: 'g3-journeys-9',
+            subject: 'Journeys',
+            title: 'L9: Kamishibai Man',
+            subtitle: '主學習網頁・Lesson 9',
+            url: 'https://jslearnplay.github.io/Journeys_G3_L9_kamishibai/',
+            emoji: '🎭',
+            cta: '開始學習'
+          },
+          {
+            id: 'g3-journeys-13',
+            subject: 'Journeys',
+            title: 'L13: Yonder Mountain',
+            subtitle: '主學習網頁・Lesson 13',
+            url: 'https://jslearnplay.github.io/G3_L13_Mountain/',
+            emoji: '⛰️',
+            cta: '開始學習'
+          },
+          {
+            id: 'g3-journeys-14',
+            subject: 'Journeys',
+            title: 'L14: Aero and Officer Mike',
+            subtitle: '主學習網頁・Lesson 14',
+            url: 'https://jslearnplay.github.io/Journeys_G3_L14_Aero/',
+            emoji: '🐕',
+            cta: '開始學習'
+          }
+        ],
+        subSection: {
+          title: '更多學習 (來源：Scott)',
+          emoji: '📘',
+          items: [
+            {
+              id: 'g3-journeys-scott-8',
+              subject: 'Journeys',
+              title: 'L8: Harvest Birds',
+              subtitle: 'Scott 補充學習・Lesson 8',
+              url: 'https://sites.google.com/view/mrfergusandmrsmith/home/3%E5%9C%8B%E9%9A%9B-reading/the-harvest-birds?authuser=0',
+              emoji: '🌾',
+              cta: '前往學習',
+              btnOverride: '#6366f1',
+              badgeBgOverride: '#e0e7ff',
+              badgeTextOverride: '#4338ca'
+            },
+            {
+              id: 'g3-journeys-scott-9',
+              subject: 'Journeys',
+              title: 'L9: Kamishibai Man',
+              subtitle: 'Scott 補充學習・Lesson 9',
+              url: 'https://sites.google.com/view/mrfergusandmrsmith/home/3%E5%9C%8B%E9%9A%9B-reading/kamishibai-man?authuser=0',
+              emoji: '🎪',
+              cta: '前往學習',
+              btnOverride: '#6366f1',
+              badgeBgOverride: '#e0e7ff',
+              badgeTextOverride: '#4338ca'
+            },
+            {
+              id: 'g3-journeys-scott-13',
+              subject: 'Journeys',
+              title: 'L13: Yonder Mountain',
+              subtitle: 'Scott 補充學習・Lesson 13',
+              url: 'https://sites.google.com/view/mrfergusandmrsmith/home/3%E5%9C%8B%E9%9A%9B-reading/yonder-mountain?authuser=0',
+              emoji: '🏔️',
+              cta: '前往學習',
+              btnOverride: '#6366f1',
+              badgeBgOverride: '#e0e7ff',
+              badgeTextOverride: '#4338ca'
+            },
+            {
+              id: 'g3-journeys-scott-14',
+              subject: 'Journeys',
+              title: 'L14: Aero and Officer Mike',
+              subtitle: 'Scott 補充學習・Lesson 14',
+              url: 'https://sites.google.com/view/mrfergusandmrsmith/home/3%E5%9C%8B%E9%9A%9B-reading/aero-and-officer-mike?authuser=0',
+              emoji: '🚓',
+              cta: '前往學習',
+              btnOverride: '#6366f1',
+              badgeBgOverride: '#e0e7ff',
+              badgeTextOverride: '#4338ca'
+            }
+          ]
+        }
+      },
+      {
+        subject: 'Science',
+        icon: '🧪',
+        description: 'English Science・Animals & Plants',
+        mainItems: [
+          {
+            id: 'g3-sci-3',
+            subject: 'Science',
+            title: 'Unit 3: Animals',
+            subtitle: '主學習網頁・Unit 3',
+            url: 'https://jslearnplay.github.io/G3_Sci_Unit3_Animals/',
+            emoji: '🐾',
+            cta: '開始學習'
+          },
+          {
+            id: 'g3-sci-4',
+            subject: 'Science',
+            title: 'Unit 4: Plants',
+            subtitle: '主學習網頁・Unit 4',
+            url: 'https://jslearnplay.github.io/G3_Sci_Unit4_Plants/',
+            emoji: '🌱',
+            cta: '開始學習'
+          }
+        ],
+        subSection: {
+          title: 'Kahoot練習 (來源：Louw)',
+          emoji: '🎮',
+          items: [
+            {
+              id: 'g3-sci-kahoot-3',
+              subject: 'Science',
+              title: 'Unit 3 Kahoot',
+              subtitle: 'Kahoot 挑戰・Unit 3',
+              url: 'https://kahoot.it/challenge/005388539',
+              emoji: '🕹️',
+              cta: '挑戰 Kahoot',
+              btnOverride: '#d946ef',
+              badgeBgOverride: '#fae8ff',
+              badgeTextOverride: '#a21caf'
+            },
+            {
+              id: 'g3-sci-kahoot-4',
+              subject: 'Science',
+              title: 'Unit 4 Kahoot',
+              subtitle: 'Kahoot 挑戰・Unit 4',
+              url: 'https://kahoot.it/challenge/001053733',
+              emoji: '🎯',
+              cta: '挑戰 Kahoot',
+              btnOverride: '#d946ef',
+              badgeBgOverride: '#fae8ff',
+              badgeTextOverride: '#a21caf'
+            },
+            {
+              id: 'g3-sci-wordwall',
+              subject: 'Science',
+              title: 'More Exam Practice (Wordwall)',
+              subtitle: '額外考前練習・Wordwall',
+              url: 'https://wordwall.net/resource/126483842?wwmethod=link&wwref=qv99a1bdko8e4wue4jt3',
+              emoji: '🧩',
+              cta: '開始 Wordwall',
+              btnOverride: '#8b5cf6',
+              badgeBgOverride: '#ede9fe',
+              badgeTextOverride: '#6d28d9'
+            }
+          ]
+        }
+      }
+    ];
+
+    const ALL_ITEMS = SUBJECT_SECTIONS.flatMap(sec => [
+      ...sec.mainItems,
+      ...(sec.subSection ? sec.subSection.items : [])
+    ]);
+
+    const FILTERS = ['全部科目', '國語', '南一自然', '翰林社會', 'Journeys', 'Science'];
+    const STORAGE_KEY = 'g3_final_exam_progress_115s1';
+
+    let currentFilter = '全部科目';
+    let completedSet = new Set();
+    let confettiLaunched = false;
+
+    // ==========================================
+    // 3. localStorage 存取
+    // ==========================================
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            const validIds = new Set(ALL_ITEMS.map(item => item.id));
+            completedSet = new Set(parsed.filter(id => validIds.has(id)));
+          }
+        }
+      } catch (err) {
+        console.warn('無法讀取學習進度：', err);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedSet)));
+      } catch (err) {
+        console.warn('無法儲存學習進度：', err);
+      }
+    }
+
+    // ==========================================
+    // 4. 考前倒數計時器（2027-01-12T08:00:00+08:00）
+    // ==========================================
+    function updateCountdown() {
+      const targetMs = new Date('2027-01-12T08:00:00+08:00').getTime();
+      const examEndMs = new Date('2027-01-12T16:30:00+08:00').getTime();
+      const nowMs = Date.now();
+      const diff = targetMs - nowMs;
+
+      const labelEl = document.getElementById('countdown-label');
+      const gridEl = document.getElementById('countdown-grid');
+      const msgEl = document.getElementById('countdown-msg');
+
+      if (diff <= 0) {
+        gridEl.classList.add('hidden');
+        if (nowMs <= examEndMs) {
+          labelEl.textContent = '🌟 今天就是 1/12 期末考！';
+          msgEl.textContent = '深呼吸、細心作答，你一定表現得超棒！加油加油！💪';
+        } else {
+          labelEl.textContent = '🎉 期末考圓滿結束！';
+          msgEl.textContent = '你辛苦了！好好放鬆一下，迎接開心的假期吧！🌈';
+        }
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    // ==========================================
+    // 5. 渲染分類篩選標籤
+    // ==========================================
+    function renderFilters() {
+      const bar = document.getElementById('filter-bar');
+      bar.innerHTML = '';
+
+      FILTERS.forEach(name => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-btn' + (currentFilter === name ? ' active' : '');
+        btn.textContent = name;
+        btn.addEventListener('click', () => {
+          currentFilter = name;
+          renderFilters();
+          renderSections();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    // ==========================================
+    // 6. 更新總進度條
+    // ==========================================
+    function updateProgressUI() {
+      const total = ALL_ITEMS.length;
+      const done = completedSet.size;
+      const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('progress-text').textContent = `已完成 ${done} / ${total} 個單元（${percent}%）`;
+      document.getElementById('progress-fill').style.width = `${percent}%`;
+
+      const emojiEl = document.getElementById('progress-emoji');
+      const pillEl = document.getElementById('progress-pill');
+      const bannerEl = document.getElementById('all-done-banner');
+
+      if (done === total && total > 0) {
+        emojiEl.textContent = '🏆';
+        pillEl.textContent = '全部完成！';
+        bannerEl.classList.remove('hidden');
+        if (!confettiLaunched) {
+          confettiLaunched = true;
+          launchConfetti();
+        }
+      } else {
+        emojiEl.textContent = done >= Math.ceil(total / 2) ? '🌟' : '🚀';
+        pillEl.textContent = done === 0 ? '準備出發！' : `還剩 ${total - done} 個單元`;
+        bannerEl.classList.add('hidden');
+        confettiLaunched = false;
+      }
+    }
+
+    // ==========================================
+    // 7. 建立單張單元卡片
+    // ==========================================
+    function createUnitCard(item, theme) {
+      const isDone = completedSet.has(item.id);
+      const card = document.createElement('article');
+      card.className = 'unit-card' + (isDone ? ' completed' : '');
+      card.style.setProperty('--card-border', theme.cardBorder);
+      card.style.setProperty('--badge-bg', item.badgeBgOverride || theme.badgeBg);
+      card.style.setProperty('--badge-text', item.badgeTextOverride || theme.badgeText);
+      card.style.setProperty('--btn-bg', item.btnOverride || theme.btnBg);
+
+      const doneChip = isDone ? `<span class="done-chip">✓ 已完成</span>` : '';
+
+      card.innerHTML = `
+        <div>
+          <div class="card-top-row">
+            <span class="subject-badge">
+              <span>${item.emoji}</span>
+              <span>${item.subject}</span>
+            </span>
+            ${doneChip}
+          </div>
+          <h3 class="card-title">${item.title}</h3>
+          <p class="card-subtitle">${item.subtitle}</p>
+        </div>
+
+        <div class="card-actions">
+          <a class="go-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">
+            <span>${item.cta || '開始學習'}</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path>
+            </svg>
+          </a>
+          <label class="check-label">
+            <input type="checkbox" class="check-input" ${isDone ? 'checked' : ''} data-id="${item.id}">
+            <span>${isDone ? '我學會了！（已勾選）' : '我學會了！'}</span>
+          </label>
+        </div>
+      `;
+
+      const checkbox = card.querySelector('.check-input');
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) {
+          completedSet.add(item.id);
+        } else {
+          completedSet.delete(item.id);
+        }
+        saveProgress();
+        updateProgressUI();
+        renderSections();
+      });
+
+      return card;
+    }
+
+    // ==========================================
+    // 8. 渲染各科目區塊
+    // ==========================================
+    function renderSections() {
+      const container = document.getElementById('sections-container');
+      container.innerHTML = '';
+
+      const visibleSections = currentFilter === '全部科目'
+        ? SUBJECT_SECTIONS
+        : SUBJECT_SECTIONS.filter(sec => sec.subject === currentFilter);
+
+      visibleSections.forEach(sec => {
+        const theme = THEMES[sec.subject];
+        const secEl = document.createElement('div');
+        secEl.className = 'subject-section';
+        secEl.style.setProperty('--sec-bg', theme.secBg);
+        secEl.style.setProperty('--sec-border', theme.secBorder);
+        secEl.style.setProperty('--sec-dark', theme.secDark);
+        secEl.style.setProperty('--sub-bg', theme.subBg);
+        secEl.style.setProperty('--sub-border', theme.subBorder);
+
+        const secItems = [
+          ...sec.mainItems,
+          ...(sec.subSection ? sec.subSection.items : [])
+        ];
+        const doneCount = secItems.filter(i => completedSet.has(i.id)).length;
+        const isAllSecDone = doneCount === secItems.length;
+
+        const header = document.createElement('div');
+        header.className = 'section-header';
+        header.innerHTML = `
+          <div class="section-title-group">
+            <div class="section-icon" aria-hidden="true">${sec.icon}</div>
+            <div>
+              <h2 class="section-title">${sec.subject}</h2>
+              <p class="section-desc">${sec.description}</p>
+            </div>
+          </div>
+          <span class="section-counter ${isAllSecDone ? 'done' : ''}">
+            已完成 <strong>${doneCount} / ${secItems.length}</strong>
+          </span>
+        `;
+        secEl.appendChild(header);
+
+        const mainGrid = document.createElement('div');
+        mainGrid.className = 'cards-grid';
+        sec.mainItems.forEach(item => {
+          mainGrid.appendChild(createUnitCard(item, theme));
+        });
+        secEl.appendChild(mainGrid);
+
+        if (sec.subSection) {
+          const subWrap = document.createElement('div');
+          subWrap.className = 'sub-section';
+
+          const subHeader = document.createElement('div');
+          subHeader.className = 'sub-header';
+          subHeader.innerHTML = `
+            <span style="font-size: 1.35rem;">${sec.subSection.emoji}</span>
+            <h3>${sec.subSection.title}</h3>
+          `;
+          subWrap.appendChild(subHeader);
+
+          const subGrid = document.createElement('div');
+          subGrid.className = 'cards-grid';
+          sec.subSection.items.forEach(item => {
+            subGrid.appendChild(createUnitCard(item, theme));
+          });
+          subWrap.appendChild(subGrid);
+
+          secEl.appendChild(subWrap);
+        }
+
+        container.appendChild(secEl);
+      });
+    }
+
+    // ==========================================
+    // 9. 自訂重置確認 Modal 邏輯
+    // ==========================================
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+    });
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      completedSet.clear();
+      saveProgress();
+      updateProgressUI();
+      renderSections();
+      resetModal.classList.add('hidden');
+    });
+    resetModal.addEventListener('click', (e) => {
+      if (e.target === resetModal) {
+        resetModal.classList.add('hidden');
+      }
+    });
+
+    // ==========================================
+    // 10. 純 Canvas 彩色紙屑灑花慶祝動畫
+    // ==========================================
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#f43f5e', '#f59e0b', '#10b981', '#0ea5e9', '#a855f7', '#fcd34d'];
+      const particles = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 180,
+        r: 5 + Math.random() * 5,
+        d: 2 + Math.random() * 3.8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        angle: Math.random() * Math.PI * 2,
+        speed: 0.05 + Math.random() * 0.08
+      }));
+
+      let frame = 0;
+      const maxFrames = 240;
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.angle += p.speed;
+          p.y += p.d;
+          p.x += Math.sin(p.angle) * 1.4;
+
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.ellipse(p.x, p.y, p.r, p.r * 0.55, p.angle, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        frame++;
+        if (frame < maxFrames) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // ==========================================
+    // 11. 頁面載入初始化
+    // ==========================================
+    window.addEventListener('load', () => {
+      loadProgress();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderFilters();
+      updateProgressUI();
+      renderSections();
+    });
+  </script>
+</body>
+</html>
